@@ -1,133 +1,166 @@
-House Price Prediction
+# 🏠 House Price Prediction
 
-Overview
+A Machine Learning project that predicts residential property prices using **Python and Scikit-learn**. The project explores housing data, performs data preprocessing and feature engineering, and applies regression algorithms to understand the factors influencing property prices.
 
-This project predicts house prices using machine learning techniques based on various property features such as area, bedrooms, bathrooms, stories, parking availability, furnishing status, and other housing attributes.
+## 📌 Project Overview
 
-The goal is to build a regression model capable of estimating house prices accurately and provide insights into the factors affecting housing costs.
+House prices depend on several factors, including property size, number of bedrooms, bathrooms, parking availability, furnishing status, and other amenities.
 
----
+This project uses machine learning regression techniques to analyze these features and estimate house prices.
 
-Dataset
+The goal is to build a predictive model while understanding the complete machine learning workflow, from data exploration to model evaluation.
 
-The dataset contains information about residential properties, including:
+## ✨ Key Features
 
-- Area
-- Bedrooms
-- Bathrooms
-- Stories
-- Main Road Access
-- Guest Room
-- Basement
-- Hot Water Heating
-- Air Conditioning
-- Parking
-- Preferred Area
-- Furnishing Status
-- Price (Target Variable)
+- **Data Preprocessing:** Handles missing values and prepares data for model training.
+- **Feature Engineering:** Creates additional features to improve the information available to models.
+- **Exploratory Data Analysis:** Studies feature distributions and relationships.
+- **Data Visualization:** Uses correlation heatmaps and actual-versus-predicted plots.
+- **Regression Models:** Experiments with multiple machine learning algorithms.
+- **Model Evaluation:** Evaluates predictions using standard regression metrics.
 
----
+## 📊 Dataset
 
-Data Preprocessing
+The project uses `Housing.csv`, which contains residential property information.
 
-The following preprocessing steps were performed:
+Important features include:
 
-- Handling missing values
-- Encoding categorical features
-- Feature scaling
-- Feature engineering
+| Feature | Description |
+|---|---|
+| Area | Total property area |
+| Bedrooms | Number of bedrooms |
+| Bathrooms | Number of bathrooms |
+| Stories | Number of floors |
+| Mainroad | Main road accessibility |
+| Guestroom | Guest room availability |
+| Basement | Basement availability |
+| Hot Water Heating | Hot water heating availability |
+| Air Conditioning | AC availability |
+| Parking | Number of parking spaces |
+| Prefarea | Preferred area classification |
+| Furnishing Status | Furnishing category |
+| Price | Target variable |
 
-Engineered Features
+## ⚙️ Data Preprocessing & Feature Engineering
 
-- total_rooms = bedrooms + bathrooms
-- area_per_room = area / total_rooms
+The following preprocessing techniques are explored:
 
----
+- Handling missing values.
+- Encoding categorical variables.
+- Feature scaling.
+- Creating additional features.
 
-Exploratory Data Analysis
+### Engineered Features
 
-Performed:
+Two additional features are created:
 
-- Distribution analysis
-- Correlation heatmaps
-- Feature importance analysis
-- Actual vs Predicted visualization
+- `total_rooms` = bedrooms + bathrooms
+- `area_per_room` = area / total_rooms
 
----
+These features help represent property size and layout in a different way.
 
-Machine Learning Models
+## 🤖 Machine Learning Models
 
-The project experiments with regression algorithms for house price prediction.
+The project explores the following regression algorithms:
 
-Example models:
+1. **Linear Regression** – Establishes a baseline relationship between housing features and prices.
+2. **Random Forest Regressor** – Uses an ensemble of decision trees for prediction.
+3. **Gradient Boosting Regressor** – Combines multiple weak learners to improve predictive performance.
+4. **XGBoost Regressor** – Explores gradient-boosted decision trees for regression.
 
-- Linear Regression
-- Random Forest Regressor
-- Gradient Boosting Regressor
-- XGBoost Regressor
+## 📈 Exploratory Data Analysis
 
----
+The analysis includes:
 
-Evaluation Metrics
+- Distribution analysis of housing features.
+- Correlation heatmaps.
+- Feature importance analysis.
+- Actual vs. predicted price visualizations.
 
-Model performance was evaluated using:
+## 📏 Model Evaluation
 
-- R² Score
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
+The models are evaluated using standard regression metrics:
 
----
+| Metric | Purpose |
+|---|---|
+| R² Score | Measures explained variance |
+| MAE | Measures average absolute prediction error |
+| MSE | Measures average squared prediction error |
+| RMSE | Measures prediction error in the target's original unit |
 
-Project Structure
+## 🛠️ Technologies Used
 
-HousePred/
+- **Python** – Core programming language.
+- **Pandas** – Data manipulation and analysis.
+- **NumPy** – Numerical computations.
+- **Matplotlib** – Data visualization.
+- **Seaborn** – Statistical visualizations.
+- **Scikit-learn** – Data preprocessing and machine learning.
+- **Jupyter Notebook** – Development and experimentation.
+
+## 📂 Project Structure
+
+```text
+HousePricePrediction/
 │
-├── HousePricePrediction.ipynb
-├── README.md
-├── summary.pdf
-├── images/
-│
-└── dataset/
+├── charts/              # Generated visualizations
+├── Housing.csv          # Housing dataset
+├── analysis.ipynb       # Data analysis and ML experiments
+├── summary.pdf          # Project summary
+└── README.md            # Project documentation
+```
+
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Shahir1134/HousePricePrediction.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd HousePricePrediction
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+```
+
+### 4. Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open `analysis.ipynb` and run the notebook cells to explore the analysis and model experiments.
+
+## 📚 Key Learnings
+
+Through this project, I explored:
+
+- End-to-end machine learning workflows.
+- Exploratory Data Analysis (EDA).
+- Data cleaning and preprocessing.
+- Categorical feature encoding and scaling.
+- Feature engineering.
+- Regression algorithms and ensemble learning.
+- Model evaluation using regression metrics.
+- Visualizing relationships between features and target variables.
+
+## 🔮 Future Improvements
+
+- Perform hyperparameter tuning.
+- Experiment with advanced ensemble models.
+- Improve feature selection.
+- Add more detailed model comparisons.
+- Deploy the prediction model through an interactive web application.
 
 ---
 
-Results
+**Built with Python, Scikit-learn & Machine Learning.**
 
-The model successfully learns the relationship between housing features and property prices.
-
-Key findings:
-
-- Area is one of the strongest predictors of price.
-- Bathrooms and bedrooms contribute significantly to valuation.
-- Engineered features help capture additional information about property size and layout.
-
----
-
-Technologies Used
-
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- Scikit-Learn
-- Jupyter Notebook
-
----
-
-Future Improvements
-
-- Hyperparameter tuning
-- Advanced feature engineering
-- Ensemble learning methods
-- Deployment using Streamlit or Flask
-
----
-
-Author
-
-Shahir Ali
-
-B.Tech CSIT Student
-KIET Group of Institutions
+**Author:** Shahir Ali
